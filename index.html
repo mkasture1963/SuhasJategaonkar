@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Training Institute | Rural & Agriculture Sales Excellence</title>
+<style>
+:root{--ink:#f7f5ff;--muted:#d6d0ed;--gold:#ffd166;--cyan:#66e3e8;--pink:#ff83bd;--lime:#b8f28b;--panel:rgba(15,18,49,.78);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#090d29}
+body{overflow:hidden;background:radial-gradient(circle at 15% 15%,#38205f 0,transparent 34%),radial-gradient(circle at 85% 85%,#063d59 0,transparent 32%),linear-gradient(135deg,#090d29,#17113d 55%,#092a43)}
+button,input,textarea,select{font:inherit}
+.deck{height:100vh;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;padding:clamp(22px,4vw,58px);padding-top:90px;overflow-y:auto;opacity:0;transform:translateX(3%);pointer-events:none;transition:opacity .55s ease,transform .55s ease}
+.screen.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.nav{position:fixed;z-index:20;top:16px;right:18px;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:16px;background:rgba(5,9,31,.8);backdrop-filter:blur(14px);box-shadow:0 10px 35px #0005}
+.nav button{border:1px solid #ffffff25;background:#ffffff10;color:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{background:var(--gold);color:#18102d;border-color:var(--gold);font-weight:800}
+.nav .arrow{color:var(--cyan)}.counter{font-size:12px;color:#d4cbee;padding:0 5px;white-space:nowrap}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(35px,5.4vw,72px);line-height:1.02;letter-spacing:-1.7px;margin-bottom:18px}h2{font-size:clamp(31px,4vw,48px);line-height:1.1;margin-bottom:14px}h3{font-size:22px;margin-bottom:9px}
+.kicker{color:var(--gold);font-size:15px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:13px}
+.lead{font-size:22px;line-height:1.55;color:#f0eaff;max-width:850px}
+.accent{color:var(--cyan)}.pink{color:var(--pink)}.gold{color:var(--gold)}.lime{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px;margin-top:24px}
+.card{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 38px #0003;backdrop-filter:blur(12px)}
+.card.wide{grid-column:span 6}.card.full{grid-column:1/-1}.card h3{color:var(--gold)}
+.card p,.card li{color:#e5e0f6;line-height:1.55;font-size:18px}
+ul.clean{padding-left:20px;margin:8px 0 0}ul.clean li{margin:7px 0}
+.photo{width:100%;height:175px;object-fit:cover;border-radius:15px;margin-bottom:14px;border:1px solid #ffffff28;filter:saturate(1.08)}
+.photo.tall{height:220px}.photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.photo-strip img{width:100%;height:170px;object-fit:cover;border-radius:18px;border:1px solid #ffffff30}
+.pill{display:inline-block;border:1px solid #ffffff35;border-radius:99px;padding:8px 13px;margin:5px 5px 0 0;color:#fff;background:#ffffff10;font-size:15px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:70vh}
+.hero-art{position:relative}.hero-art img{width:100%;height:430px;object-fit:cover;border-radius:28px;border:1px solid #ffffff45;box-shadow:0 24px 60px #0007}
+.trainer{margin-top:25px;display:flex;align-items:center;gap:15px;padding:15px 18px;border-radius:18px;background:linear-gradient(110deg,#fff1b9,#ffe1f1);color:#21153d;max-width:530px;box-shadow:0 12px 35px #0003}
+.trainer .monogram{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#35205b;color:#ffe18d;font-weight:900;font-size:20px;border:3px solid #fff}
+.trainer strong{display:block;font-size:19px}.trainer small{font-size:14px;color:#51426b}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.stat{padding:14px 17px;border-radius:16px;background:#ffffff12;border:1px solid var(--line);min-width:135px}.stat b{display:block;color:var(--lime);font-size:25px}.stat span{font-size:14px;color:#ddd6f2}
+.callout{border-left:4px solid var(--pink);padding:15px 18px;background:#ff83bd14;border-radius:0 14px 14px 0;color:#f8eefa;font-size:18px;line-height:1.55}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:25px}.step{padding:16px;border-radius:16px;background:linear-gradient(145deg,#2a235b,#123c55);border:1px solid #ffffff25;min-height:140px}.step b{display:block;color:var(--gold);font-size:24px;margin-bottom:8px}.step span{font-size:16px;line-height:1.4}
+.form-wrap{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-weight:700;color:var(--cyan);font-size:16px}.field input,.field textarea,.field select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ffffff35;background:#0c1437;color:#fff;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd16622}
+.submit{background:linear-gradient(100deg,#ffd166,#ff83bd);color:#211238;border:0;border-radius:13px;padding:14px 20px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #0004}.submit:hover{transform:translateY(-2px)}
+.form-note{color:#d8d1ed;font-size:14px;line-height:1.5}.end-card{max-width:650px}
+.float{position:fixed;z-index:0;width:9px;height:9px;border-radius:50%;background:var(--cyan);opacity:.5;animation:drift 12s infinite ease-in-out;box-shadow:0 0 18px currentColor}
+.float:nth-child(2){left:13%;top:80%;background:var(--pink);animation-delay:-3s}.float:nth-child(3){left:85%;top:18%;background:var(--gold);animation-delay:-6s}.float:nth-child(4){left:72%;top:78%;background:var(--lime);animation-delay:-8s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(.8)}50%{transform:translate(35px,-45px) scale(1.6)}}
+.progress{position:fixed;z-index:21;bottom:0;left:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold));width:0;transition:width .35s}
+.footerhint{position:fixed;bottom:12px;right:18px;color:#c9c2e1;font-size:12px;z-index:10}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art img{height:260px}.card{grid-column:span 6}.timeline{grid-template-columns:1fr 1fr}.nav{left:10px;right:10px;justify-content:center;gap:4px}.nav button{padding:7px 8px;font-size:12px}.screen{padding-top:86px}.lead{font-size:19px}}
+@media(max-width:560px){.card,.card.wide{grid-column:1/-1}.form-wrap{grid-template-columns:1fr}.field.full{grid-column:auto}.photo-strip{grid-template-columns:1fr 1fr}.photo-strip img{height:120px}.timeline{grid-template-columns:1fr}.counter{display:none}h1{font-size:39px}}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="float" style="left:6%;top:25%"></div><div class="float"></div><div class="float"></div><div class="float"></div>
+<nav class="nav" aria-label="Screen navigation">
+<button class="arrow" onclick="move(-1)">‹ Prev</button>
+<div id="navNumbers"></div><span class="counter" id="counter">01 / 10</span>
+<button class="arrow" onclick="move(1)">Next ›</button>
+</nav>
+<div class="progress" id="progress"></div>
+
+<section class="screen active" data-title="Welcome">
+<div class="hero">
+<div>
+<div class="kicker">Professional Training Institute · Tier II & III</div>
+<h1><span class="gold">Transforming</span><br><span class="accent">Rural & Agriculture</span><br>Sales Excellence</h1>
+<p class="lead">Empowering sales and marketing teams through practical, field-driven training with measurable results.</p>
+<p class="lead" style="font-size:18px;color:#d9d1f0">ग्रामीण एवं कृषि क्षेत्रयोः विक्रय एवं विपणन विशेषज्ञ</p>
+<div class="statrow"><div class="stat"><b>Field-led</b><span>Practical learning</span></div><div class="stat"><b>Tailored</b><span>Industry-focused modules</span></div><div class="stat"><b>Measured</b><span>Pre / post assessment</span></div></div>
+<div class="trainer"><div class="monogram">SJ</div><div><strong>National Trainer: Mr. Suhhas Jategaonkar</strong><small>Professional Training Institute · Trainer identification</small></div></div>
+</div>
+<div class="hero-art">
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Agricultural fields at sunrise">
+<div class="photo-strip"><img src="https://images.unsplash.com/photo-1499529112087-3cb3b73controller?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80'" alt="Agriculture landscape"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Digital learning"></div>
+</div>
+</div>
+</section>
+
+<section class="screen" data-title="Positioning">
+<div class="kicker">01 · Strategic positioning</div><h2>Training that moves <span class="accent">performance forward</span></h2>
+<p class="lead">A strategic, problem-solving approach that cultivates a growth mindset across sales and marketing teams.</p>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Team planning session"><h3>Problem-solving mindset</h3><p>Training is designed around field realities, business challenges and practical action—not theory alone.</p></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Collaborative business workshop"><h3>Growth and engagement</h3><p>Drive innovation in existing and new markets, strengthen competitive performance and enhance employee engagement at all levels.</p></article>
+</div>
+<div class="callout" style="margin-top:18px">The central promise: practical, field-driven training solutions connected to measurable business outcomes.</div>
+</section>
+
+<section class="screen" data-title="Who we are">
+<div class="kicker">02 · Institute identity</div><h2>Who <span class="pink">we are</span></h2>
+<div class="grid">
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85" alt="Professional team collaborating"><h3>01 · Crisp & Corporate</h3><p>A professional learning and development organization focused on improving field performance and channel-partner effectiveness in rural markets.</p></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85" alt="Team coaching"><h3>02 · Impact-focused</h3><p>Empowering sales teams and channel partners with targeted, customized skills to achieve higher growth.</p></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=85" alt="Business discussion"><h3>03 · Value proposition</h3><p>Helping sales and channel teams expand market reach, enhance customer relationships and improve business outcomes.</p></article>
+<article class="card full"><h3>04 · Professional team</h3><p>A professionally managed learning and development organization dedicated to scaling the performance of sales, marketing and dealer/channel-partner teams in the rural sector through committed, trained professionals and practical industry-focused learning.</p></article>
+</div>
+</section>
+
+<section class="screen" data-title="Mission & markets">
+<div class="kicker">03 · Purpose and audience</div><h2>Mission, vision <span class="gold">& values</span></h2>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85" alt="Cultivated agricultural field"><h3>Mission</h3><p>To nurture an innovative mindset among industry team members, strengthen change management in sales and marketing, and build behavioural skills that improve productivity, professionalism and global standards.</p></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=85" alt="Farmer working in crop field"><h3>Vision</h3><p>Transform rural market performance by equipping sales and channel teams with the skills, insights and strategies needed for sustainable growth and market leadership.</p></article>
+<article class="card full"><h3>Core values</h3><span class="pill">Practical, field-based learning</span><span class="pill">Customer-centric design</span><span class="pill">Consistency & reliability</span><span class="pill">Innovation in channel sales</span><span class="pill">Integrity & professionalism</span></article>
+</div>
+<h3 style="margin-top:25px;color:var(--cyan)">Target corporate segments</h3>
+<div class="grid">
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a3b3b?auto=format&fit=crop&w=700&q=80" alt="Agricultural machinery in field"><p>Rural marketers and manufacturers · Farm equipment and machinery companies</p></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=700&q=80" alt="Harvested agricultural produce"><p>Food processing firms · Seed companies · Organic and inorganic fertilizer manufacturers</p></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1523742810614-8c3b3b4b?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://images.unsplash.com/photo-1499529112087-3cb3b73cf?auto=format&fit=crop&w=700&q=80'" alt="Green rural landscape"><p>Crop-protection companies · Agri-startups · FPOs · Cooperatives · Rural technology providers · FMCG businesses with dealer networks</p></article>
+</div>
+</section>
+
+<section class="screen" data-title="Core expertise">
+<div class="kicker">04 · Capability portfolio</div><h2>Our core <span class="accent">expertise</span></h2>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" alt="Business transaction"><h3>Dealer & channel management</h3><ul class="clean"><li>Dealer/channel management skills</li><li>Secondary sales management</li><li>New dealer appointment skills</li><li>Designing dealer schemes</li><li>Demand generation and new-market control</li></ul></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85" alt="Professional business leader"><h3>Market and sales strategy</h3><ul class="clean"><li>New and changing market trends</li><li>New-market management and rural sales strategy</li><li>Territory and route planning</li><li>Seasonal sales planning</li><li>Target achievement strategies</li></ul></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85" alt="Digital analytics on screen"><h3>Marketing & business development</h3><ul class="clean"><li>Market segmentation</li><li>Product positioning and branding</li><li>Competitive strategy and price planning</li><li>Digital marketing for businesses</li><li>Branding and exhibition management</li></ul></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Digital technology and learning"><h3>Field effectiveness & AI</h3><ul class="clean"><li>Customer engagement and meeting skills</li><li>Product demonstration techniques</li><li>Effective market visits</li><li>Fundamentals of AI and scope of AI in sales</li></ul></article>
+</div>
+</section>
+
+<section class="screen" data-title="Training modules">
+<div class="kicker">05 · Learning catalogue</div><h2>Training modules <span class="pink">and workshops</span></h2>
+<div class="grid">
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85" alt="Sales team meeting"><h3>Core sales training</h3><ul class="clean"><li>Understanding dealers’ psychology</li><li>Product demonstration skills</li><li>Territory management</li><li>Secondary sales management</li><li>Seasonal sales planning</li><li>Handling objections</li><li>Competition and its analysis</li><li>CRM and field reporting</li></ul></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85" alt="Marketing strategy workshop"><h3>Marketing training</h3><ul class="clean"><li>Product positioning and pricing</li><li>Dealer secondary-sales design</li><li>Demand-generation activities</li><li>Branding and product communication</li></ul></article>
+<article class="card"><img class="photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Interactive workshop"><h3>Specialized workshops</h3><ul class="clean"><li>Effective farmer meetings</li><li>Product/sector/segment-specific training</li><li>Product-demo planning</li><li>Data-driven field strategy</li></ul></article>
+</div>
+<h3 style="margin-top:24px;color:var(--gold)">Training formats</h3><div><span class="pill">Classroom workshops</span><span class="pill">Field-based practical training</span><span class="pill">One-to-one coaching</span><span class="pill">Trainer’s training (ToT) for company staff</span></div>
+</section>
+
+<section class="screen" data-title="Behavioural skills">
+<div class="kicker">06 · People and performance</div><h2>Behavioural & <span class="lime">soft skills</span></h2>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Team collaboration"><h3>Professional effectiveness</h3><ul class="clean"><li>Time and task management</li><li>Communication and presentation</li><li>Team coordination</li><li>Professional sales ethics</li><li>Workplace ethics and conduct</li></ul></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&q=85" alt="Leadership discussion"><h3>Leadership and field behaviour</h3><ul class="clean"><li>Leadership for supervisors</li><li>Teamwork and leadership for field staff</li><li>Market/dealer presentation skills</li><li>Emotional intelligence</li><li>Customer management</li></ul></article>
+<article class="card full"><h3>Specialized people-development workshops</h3><span class="pill">Change management</span><span class="pill">Crop-specific sales training</span><span class="pill">Field demo-plot planning</span><span class="pill">Retailer counselling and field behaviour</span><span class="pill">Problem-solving and decision-making</span></article>
+</div>
+<div class="photo-strip"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=85" alt="Training discussion"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=85" alt="Group collaboration"></div>
+</section>
+
+<section class="screen" data-title="Delivery & impact">
+<div class="kicker">07 · Delivery and impact</div><h2>From company goals to <span class="gold">field outcomes</span></h2>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Learning session"><h3>Training delivery options</h3><ul class="clean"><li>Classroom training at company locations</li><li>Field-based practical sessions</li><li>Individual mentoring</li><li>Annual training partnership model</li></ul></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Facilitated team session"><h3>Why choose us?</h3><ul class="clean"><li>Strong industry-experienced expertise</li><li>Practical field-based training</li><li>Customized modules</li><li>Pre/post assessment for impact measurement</li><li>Experience with industry, rural and semi-urban teams</li></ul></article>
+</div>
+<h3 style="margin-top:26px;color:var(--cyan)">Our approach</h3>
+<div class="timeline">
+<div class="step"><b>01</b><span>Align the training process with company goals</span></div>
+<div class="step"><b>02</b><span>Analyze field-performance gaps before and after training</span></div>
+<div class="step"><b>03</b><span>Customize training modules</span></div>
+<div class="step"><b>04</b><span>Deliver interactive sessions</span></div>
+<div class="step"><b>05</b><span>Follow up and measure training effectiveness</span></div>
+</div>
+<div class="photo-strip"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85" alt="Team-based learning"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=85" alt="Agriculture field"></div>
+</section>
+
+<section class="screen" data-title="Training philosophy">
+<div class="kicker">08 · Training philosophy</div><h2>WE <span class="pink">BELIEVE</span></h2>
+<div class="hero">
+<div>
+<h2 class="gold" style="font-size:clamp(38px,6vw,70px)">Offline Training Only</h2>
+<p class="lead">The source presentation explicitly states an offline-training-only proposition. This module therefore presents classroom and field-based delivery as the central formats.</p>
+<div class="callout">Practical interaction. Real market situations. Direct engagement with teams and channel partners.</div>
+<div class="trainer"><div class="monogram">SJ</div><div><strong>National Trainer: Mr. Suhhas Jategaonkar</strong><small>Professional Training Institute</small></div></div>
+</div>
+<div class="hero-art"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="In-person training environment"><div class="photo-strip"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=85" alt="Group workshop"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=85" alt="Team learning"></div></div>
+</div>
+</section>
+
+<section class="screen" data-title="Feedback">
+<div class="kicker">09 · Feedback</div><h2>Share your <span class="accent">feedback</span></h2>
+<p class="lead">Tell us what you found useful and what would make the training proposition more effective.</p>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="People discussing feedback"><h3>Feedback form</h3>
+<form class="form-wrap" onsubmit="sendWA(event,'feedback')">
+<div class="field"><label for="fbname">Name</label><input id="fbname" required placeholder="Your name"></div>
+<div class="field"><label for="fborg">Organization</label><input id="fborg" placeholder="Company / organization"></div>
+<div class="field"><label for="fbrating">Overall rating</label><select id="fbrating" required><option value="">Select rating</option><option>Excellent</option><option>Very Good</option><option>Good</option><option>Average</option><option>Needs Improvement</option></select></div>
+<div class="field"><label for="fbtopic">Area of interest</label><select id="fbtopic"><option>Sales training</option><option>Marketing training</option><option>Behavioural skills</option><option>Dealer/channel management</option><option>Customized workshop</option></select></div>
+<div class="field full"><label for="fbmessage">Feedback / suggestions</label><textarea id="fbmessage" required placeholder="Write your comments..."></textarea></div>
+<div class="field full"><button class="submit" type="submit">Send feedback on WhatsApp ↗</button><p class="form-note">Submitting opens WhatsApp with your feedback message addressed to the National Trainer’s contact number. Review and press Send in WhatsApp.</p></div>
+</form></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85" alt="People connecting over discussion"><h3>Direct contact</h3><p><strong class="gold">National Trainer</strong><br>Mr. Suhhas Jategaonkar</p><p><strong class="accent">Mobile / WhatsApp</strong><br>+91 92222 19767</p><p>Use the inquiry form on the next screen to request a discussion about training requirements.</p></article>
+</div>
+</section>
+
+<section class="screen" data-title="Inquiry">
+<div class="kicker">10 · Training inquiry</div><h2>Discuss your <span class="gold">training requirement</span></h2>
+<div class="grid">
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Business team consultation"><h3>Inquiry form</h3>
+<form class="form-wrap" onsubmit="sendWA(event,'inquiry')">
+<div class="field"><label for="inqname">Contact person</label><input id="inqname" required placeholder="Your full name"></div>
+<div class="field"><label for="inqcompany">Company / organization</label><input id="inqcompany" required placeholder="Organization name"></div>
+<div class="field"><label for="inqmobile">Mobile number</label><input id="inqmobile" required type="tel" placeholder="Your contact number"></div>
+<div class="field"><label for="inqemail">Email (optional)</label><input id="inqemail" type="email" placeholder="name@company.com"></div>
+<div class="field"><label for="inqsector">Industry / sector</label><input id="inqsector" placeholder="e.g. Farm equipment, seeds, FMCG"></div>
+<div class="field"><label for="inqmode">Preferred offline format</label><select id="inqmode"><option>Classroom training</option><option>Field-based practical sessions</option><option>Individual mentoring</option><option>Annual training partnership</option><option>ToT for company staff</option></select></div>
+<div class="field full"><label for="inqneed">Training requirement / topics</label><textarea id="inqneed" required placeholder="Describe team size, topics, location and expected outcomes..."></textarea></div>
+<div class="field full"><button class="submit" type="submit">Send inquiry on WhatsApp ↗</button><p class="form-note">This action opens WhatsApp with the inquiry details pre-filled. No information is transmitted until you press Send in WhatsApp.</p></div>
+</form></article>
+<article class="card wide"><img class="photo" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Agricultural landscape"><h3>Let’s plan practical learning</h3><p>Training can be aligned with company goals, field-performance gaps, target teams and the relevant rural/agriculture market context.</p><div class="callout">Contact: Mr. Suhhas Jategaonkar<br>WhatsApp: +91 92222 19767</div></article>
+</div>
+<div class="trainer end-card"><div class="monogram">SJ</div><div><strong>National Trainer: Mr. Suhhas Jategaonkar</strong><small>Professional Training Institute · Rural & Agriculture Sales and Marketing Training</small></div></div>
+</section>
+</div>
+<div class="footerhint">Use ← → keys or the navigation panel</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];let current=0;
+const nav=document.getElementById('navNumbers');
+screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.title=s.dataset.title;b.onclick=()=>show(i);if(i<4)nav.appendChild(b);});
+function renderNav(){[...nav.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.style.display=(i>=Math.max(0,current-1)&&i<=Math.min(screens.length-1,current+1))?'inline-block':'none';});document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(screens.length).padStart(2,'0');document.getElementById('progress').style.width=((current+1)/screens.length*100)+'%';}
+function show(i){current=Math.max(0,Math.min(screens.length-1,i));screens.forEach((s,j)=>s.classList.toggle('active',j===current));renderNav();}
+function move(d){show(current+d)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+function sendWA(event,type){event.preventDefault();let lines=[];if(type==='feedback'){lines=['TRAINING FEEDBACK','Name: '+document.getElementById('fbname').value,'Organization: '+document.getElementById('fborg').value,'Rating: '+document.getElementById('fbrating').value,'Area: '+document.getElementById('fbtopic').value,'Comments: '+document.getElementById('fbmessage').value];}else{lines=['TRAINING INQUIRY','Contact person: '+document.getElementById('inqname').value,'Organization: '+document.getElementById('inqcompany').value,'Mobile: '+document.getElementById('inqmobile').value,'Email: '+document.getElementById('inqemail').value,'Sector: '+document.getElementById('inqsector').value,'Preferred format: '+document.getElementById('inqmode').value,'Requirement: '+document.getElementById('inqneed').value];}lines.push('For: Mr. Suhhas Jategaonkar');const url='https://wa.me/919222219767?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener');}
+renderNav();
+</script>
+</body>
+</html>
